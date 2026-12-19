@@ -3,161 +3,296 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>APSys — Asya oPerating System</title>
+  <title>APSys v00.05</title>
   <style>
+
     body {
-      background: #ffffff;
-      color: #004d00;
-      font-family: "Courier New", Courier, monospace;
-      font-size: 13px;
-      line-height: 1.4;
       margin: 0;
-      padding: 16px;
+      padding: 40px 20px;
+      background-color: #f0f0f0;
+      background-image:
+        linear-gradient(45deg, #e0e0e0 25%, transparent 25%),
+        linear-gradient(-45deg, #e0e0e0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e0e0e0 75%),
+        linear-gradient(-45deg, transparent 75%, #e0e0e0 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #000000;
     }
-    .box {
-      max-width: 740px;
+
+    .window {
+      max-width: 820px;
       margin: 0 auto;
-      border: 1px solid #000000;
-      padding: 16px 20px;
+      position: relative;
+    }
+
+    .window::before {
+      content: "";
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      width: 100%;
+      height: 100%;
+      background: #000000;
+      z-index: 0;
+    }
+
+    .window-body {
+      position: relative;
       background: #ffffff;
+      border: 2px solid #000000;
+      padding: 24px 28px;
+      z-index: 1;
     }
+
     h1 {
-      font-size: 20px;
-      margin: 0 0 4px 0;
-      border-bottom: 1px solid #000000;
-      padding-bottom: 6px;
+      font-size: 22px;
+      margin: 0 0 6px 0;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #000000;
+      letter-spacing: 1px;
     }
+
+    .subtitle {
+      font-size: 13px;
+      color: #444444;
+      margin: 0 0 18px 0;
+    }
+
     h2 {
-      font-size: 15px;
-      margin: 16px 0 6px 0;
+      font-size: 16px;
+      margin: 22px 0 10px 0;
       text-transform: uppercase;
-      border-bottom: 1px solid #004d00;
-      padding-bottom: 2px;
+      border-bottom: 1px solid #000000;
+      padding-bottom: 3px;
+      letter-spacing: 1px;
     }
+
     p {
-      margin: 4px 0 8px 0;
+      margin: 6px 0 10px 0;
     }
+
     ul {
-      margin: 4px 0 8px 0;
-      padding-left: 18px;
-    }
-    li {
-      margin-bottom: 2px;
-    }
-    .nav {
       margin: 6px 0 12px 0;
+      padding-left: 20px;
     }
-    .nav a {
-      margin-right: 10px;
+
+    li {
+      margin-bottom: 5px;
     }
-    a {
-      color: #004d00;
-      text-decoration: underline;
+
+    .nav {
+      margin: 14px 0 18px 0;
+      padding: 8px 10px;
+      border: 1px solid #000000;
+      background: #f7f7f7;
     }
-    a:hover {
-      background: #004d00;
+
+    .nav span {
+      margin-right: 14px;
+      cursor: pointer;
+      color: #000000;
+    }
+
+    .nav span:hover {
+      background: #000000;
       color: #ffffff;
-      text-decoration: none;
     }
+
     table {
       width: 100%;
       border-collapse: collapse;
-      margin: 6px 0 10px 0;
+      margin: 8px 0 14px 0;
     }
+
     th, td {
       border: 1px solid #000000;
-      padding: 4px 6px;
+      padding: 6px 8px;
       text-align: left;
       vertical-align: top;
     }
+
+    th {
+      background: #000000;
+      color: #ffffff;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+
+    code {
+      background: #eeeeee;
+      border: 1px solid #bbbbbb;
+      padding: 1px 5px;
+      font-size: 13px;
+    }
+
     pre {
-      margin: 6px 0 10px 0;
-      padding: 6px 8px;
+      background: #ffffff;
       border: 1px solid #000000;
+      padding: 12px;
       overflow-x: auto;
-      font-size: 12px;
-      line-height: 1.3;
+      margin: 10px 0;
+      font-size: 13px;
+      line-height: 1.4;
     }
-    .ascii {
-      border: none;
-      padding: 0;
-      margin: 0 0 10px 0;
+
+    .tag {
+      display: inline-block;
+      border: 1px solid #000000;
+      padding: 0 5px;
       font-size: 11px;
+      margin-left: 4px;
+      vertical-align: middle;
     }
+
+    .tag-new {
+      background: #000000;
+      color: #ffffff;
+    }
+
     .footer {
-      margin-top: 16px;
-      padding-top: 8px;
-      border-top: 1px solid #000000;
+      margin-top: 22px;
+      padding-top: 10px;
+      border-top: 2px solid #000000;
       font-size: 12px;
+      color: #555555;
+      text-align: center;
+    }
+
+    .repo-link {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 12px;
+      background: #000000;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid #000000;
+      font-size: 13px;
+    }
+
+    .repo-link:hover {
+      background: #ffffff;
+      color: #000000;
     }
   </style>
 </head>
 <body>
 
-<div class="box">
+<div class="window">
+  <div class="window-body">
 
-  <h1>APSys — Asya oPerating System</h1>
-  <p>Хобби-ОС с нуля на C и x86 Assembly (без сторонних библиотек и POSIX). Гибрид идей Plan 9 (ArtheDesktop) и Visopsys.</p>
+    <h1>APSys v00.05</h1>
+    <p class="subtitle">Asya oPerating System -- хобби-ОС с нуля на C и x86 Assembly. Без сторонних библиотек. Гибрид идей Plan 9 (ArtheDesktop) и Visopsys.</p>
 
-  <h2 id="specs">Характеристики и возможности</h2>
-  <ul>
-    <li><strong>База:</strong> i686 (32-bit), GRUB Multiboot или свой MBR + Stage1 (LBA 64), VBE 2.0 до 32 bpp.</li>
-    <li><strong>ФС:</strong> FAT32, EXT2 (mini до 32 МБ) + RAM-оверлей, комнаты (<code>.room</code>), утилита <code>fsc</code>.</li>
-    <li><strong>GUI (ArtheDesktop):</strong> окна, ресайз, шторка, 5 обоев, часы, инверсия, кооперативный pump.</li>
-    <li><strong>Инструменты:</strong> 2 ассемблера (<code>asmc</code> и стековый <code>asm</code>), редактор <code>jaro</code>, нативный запуск <code>asb</code>.</li>
-    <li><strong>Железо:</strong> Acer Aspire M3630 (лучше всего), Aspire 7110 (стабильно), ThinkPad X240 (CSM).</li>
-  </ul>
+    <div class="nav">
+      <span onclick="document.getElementById('specs').scrollIntoView()">ХАРАКТЕРИСТИКИ</span>
+      <span onclick="document.getElementById('apps').scrollIntoView()">ПРИЛОЖЕНИЯ</span>
+      <span onclick="document.getElementById('cmd').scrollIntoView()">КОМАНДЫ</span>
+      <span onclick="document.getElementById('build').scrollIntoView()">СБОРКА</span>
+      <span onclick="document.getElementById('credits').scrollIntoView()">АВТОРЫ</span>
+    </div>
 
-  <h2 id="cmd">Полный справочник команд (AsyxBox Shell)</h2>
-  <table>
-    <tr><th>Команда</th><th>Описание</th><th>Команда</th><th>Описание</th></tr>
-    <tr><th colspan="2">Навигация и файлы</th><th colspan="2">Система и железо</th></tr>
-    <tr><td><code>ct</code></td><td>Показать текущий путь и дом</td><td><code>hp</code> / <code>cots</code></td><td>Справка / автор и тестеры</td></tr>
-    <tr><td><code>ct &lt;путь&gt;</code></td><td>Перейти в комнату</td><td><code>si</code> / <code>dt</code></td><td>SysInfo / дата и время CMOS</td></tr>
-    <tr><td><code>ct -t</code> / <code>ct -fr</code></td><td>Вверх / возврат домой</td><td><code>dk</code> / <code>pc</code></td><td>Тома (<code>b00</code>) / PCI контроллеры</td></tr>
-    <tr><td><code>sa</code> / <code>sa &lt;путь&gt;</code></td><td>Список файлов здесь / там</td><td><code>hd</code></td><td>Диагностика аудио Intel HDA</td></tr>
-    <tr><td><code>ce to &lt;п&gt; name &lt;ф&gt;</code></td><td>Создать файл или <code>.room</code></td><td><code>fsc in &lt;т&gt; type &lt;фс&gt;</code></td><td>Формат тома (fat32 / ext2)</td></tr>
-    <tr><td><code>re from &lt;п&gt; name &lt;ф&gt;</code></td><td>Удалить файл или <code>.room</code></td><td><code>sh &lt;terminal|arthe&gt;</code></td><td>Сменить режим оболочки</td></tr>
-    <tr><td><code>wt to &lt;п&gt; name &lt;ф&gt; text &lt;т&gt;</code></td><td>Записать текст на диск</td><td><code>pt &lt;текст&gt;</code> / <code>cr</code></td><td>Вывод текста / очистка экрана</td></tr>
-    <tr><td><code>tr</code> <em>(#if 0)</em></td><td>Дерево RAM-оверлея (скрыт)</td><td><code>rb</code> / <code>sn</code></td><td>Перезагрузка / выключение</td></tr>
-    <tr><th colspan="2">Код и бинарники</th><th colspan="2">Приложения и демо</th></tr>
-    <tr><td><code>jaro from &lt;п&gt; name &lt;ф&gt;</code></td><td>Редактор (<code>.asm</code>, <code>.txt</code>)</td><td><code>calc</code> / <code>draw</code></td><td>Калькулятор / рисовалка</td></tr>
-    <tr><td><code>asmc from &lt;п&gt; name &lt;ф&gt;</code></td><td>Регистровый ASM-компилятор</td><td><code>chess</code> / <code>balls</code></td><td>3D-шахматы / шарики</td></tr>
-    <tr><td><code>asm from &lt;п&gt; name &lt;ф&gt;</code></td><td>Стековый ASM (байткод ASM1)</td><td><code>cube</code> / <code>cubef</code></td><td>3D-куб / 4D-тессеракт</td></tr>
-    <tr><td><code>asb from &lt;п&gt; name &lt;ф&gt;</code></td><td>Запуск бинарника <code>@0x01000000</code></td><td><code>co</code> / <code>settings</code></td><td>Демо цветов / настройки GUI</td></tr>
-  </table>
+    <h2 id="specs">Характеристики и возможности</h2>
+    <ul>
+      <li><strong>База:</strong> i686 (32-bit), GRUB Multiboot или свой MBR + Stage1 (LBA 64), VBE 2.0 до 32 bpp.</li>
+      <li><strong>Файловые системы:</strong> FAT32, EXT2 (mini до 32 МБ), <strong>AsyaFS</strong> (собственная ФС), <strong>roomfs</strong> (RAM-оверлей поверх томов), комнаты (<code>.room</code>), утилита <code>fsc</code>.</li>
+      <li><strong>GUI (ArtheDesktop):</strong> окна без нижних заголовков <span class="tag tag-new">v00.05</span>, ресайз, шторка, 5 обоев, часы, инверсия, кооперативный pump.</li>
+      <li><strong>Звук:</strong> PC Speaker (PIT Channel 2) + Intel HDA диагностика. <span class="tag tag-new">NEW</span> MakeSpeaker трекер.</li>
+      <li><strong>Инструменты:</strong> 2 ассемблера (<code>asmc</code> и стековый <code>asm</code>), редактор <code>jaro</code>, нативный запуск <code>asb</code>.</li>
+      <li><strong>Железо:</strong> Acer Aspire M3630 (лучше всего), Aspire 7110 (стабильно), ThinkPad X240 (CSM).</li>
+    </ul>
 
-  <h2 id="build">Сборка и запуск</h2>
-  <p>Требуются: <code>clang</code> (<code>i686-pc-elf</code>), <code>nasm</code>, <code>ld</code>, <code>grub-mkrescue</code>, <code>qemu-system-x86_64</code>.</p>
-  <pre>make clean &amp;&amp; make
-qemu-system-x86_64 -cdrom APSys*.iso -m 256M -vga std</pre>
-  <p>С дисками под <code>fsc</code> (<code>ext2.img</code> 32M, <code>fat32.img</code> 64M, <code>third.img</code> 64M) и HDA-заглушкой:</p>
-  <pre>qemu-system-x86_64 -cdrom APSys.iso -m 256M -vga std \
+    <h2 id="apps">Приложения (ArtheDesktop)</h2>
+    <table>
+      <tr><th>Программа</th><th>Описание</th><th>Статус</th></tr>
+      <tr>
+        <td><code>ms</code> <span class="tag tag-new">NEW</span></td>
+        <td><strong>MakeSpeaker</strong> -- PC Speaker трекер с визуализатором. Формат <code>.act</code>, сохранение на диск (FAT32/EXT2/AsyaFS), Undo/Redo.</td>
+        <td>РАБОТАЕТ</td>
+      </tr>
+      <tr>
+        <td><code>draw</code> <span class="tag tag-new">UPD</span></td>
+        <td><strong>Рисовалка</strong> -- кисти (S/M/L), ластик, заливка (flood fill), палитра 16 цветов, сохранение.</td>
+        <td>РАБОТАЕТ</td>
+      </tr>
+      <tr>
+        <td><code>chess</code></td>
+        <td><strong>3D-шахматы</strong> -- изометрия, WASD камера, стрелки выбор, Enter ход.</td>
+        <td>РАБОТАЕТ</td>
+      </tr>
+      <tr>
+        <td><code>balls</code></td>
+        <td><strong>Шарики</strong> -- Zuma-подобная игра, плавная анимация отката, 3 типа шаров.</td>
+        <td>РАБОТАЕТ</td>
+      </tr>
+      <tr>
+        <td><code>calc</code></td>
+        <td><strong>Калькулятор</strong> -- базовые операции, GUI кнопки.</td>
+        <td>РАБОТАЕТ</td>
+      </tr>
+      <tr>
+        <td><code>jaro</code></td>
+        <td><strong>Текстовый редактор</strong> -- .asm/.txt, Ctrl+S сохранение на диск, статус-бар.</td>
+        <td>РАБОТАЕТ</td>
+      </tr>
+      <tr>
+        <td><code>cube</code> / <code>cubef</code></td>
+        <td><strong>3D-куб</strong> / <strong>4D-тессеракт</strong> -- вращение, проекция.</td>
+        <td>РАБОТАЕТ</td>
+      </tr>
+      <tr>
+        <td><code>settings</code></td>
+        <td><strong>Настройки</strong> -- обои, цвета GUI, сохранение в SETTINGS.CFG.</td>
+        <td>РАБОТАЕТ</td>
+      </tr>
+    </table>
+
+    <h2 id="cmd">Полный справочник команд (AsyxBox Shell)</h2>
+    <table>
+      <tr><th>Команда</th><th>Описание</th><th>Команда</th><th>Описание</th></tr>
+      <tr><th colspan="2">Навигация и файлы</th><th colspan="2">Система и железо</th></tr>
+      <tr><td><code>ct</code></td><td>Показать текущий путь и дом</td><td><code>hp</code> / <code>cots</code></td><td>Справка / автор и тестеры</td></tr>
+      <tr><td><code>ct &lt;путь&gt;</code></td><td>Перейти в комнату</td><td><code>si</code> / <code>dt</code></td><td>SysInfo / дата и время CMOS</td></tr>
+      <tr><td><code>ct -t</code> / <code>ct -fr</code></td><td>Вверх / возврат домой</td><td><code>dk</code> / <code>pc</code></td><td>Тома (<code>b00</code>) / PCI контроллеры</td></tr>
+      <tr><td><code>sa</code> / <code>sa &lt;путь&gt;</code></td><td>Список файлов здесь / там</td><td><code>hd</code></td><td>Диагностика аудио Intel HDA</td></tr>
+      <tr><td><code>ce to &lt;п&gt; name &lt;ф&gt;</code></td><td>Создать файл или <code>.room</code></td><td><code>fsc in &lt;т&gt; type &lt;фс&gt;</code></td><td>Формат тома (fat32 / ext2 / asyafs)</td></tr>
+      <tr><td><code>re from &lt;п&gt; name &lt;ф&gt;</code></td><td>Удалить файл или <code>.room</code></td><td><code>sh &lt;terminal|arthe&gt;</code></td><td>Сменить режим оболочки</td></tr>
+      <tr><td><code>wt to &lt;п&gt; name &lt;ф&gt; text &lt;т&gt;</code></td><td>Записать текст на диск</td><td><code>pt &lt;текст&gt;</code> / <code>cr</code></td><td>Вывод текста / очистка экрана</td></tr>
+      <tr><td><code>rb</code> / <code>sn</code></td><td>Перезагрузка / выключение</td><td></td><td></td></tr>
+      <tr><th colspan="2">Код и бинарники</th><th colspan="2">Приложения и демо</th></tr>
+      <tr><td><code>jaro from &lt;п&gt; name &lt;ф&gt;</code></td><td>Редактор (<code>.asm</code>, <code>.txt</code>)</td><td><code>calc</code> / <code>draw</code></td><td>Калькулятор / рисовалка</td></tr>
+      <tr><td><code>asmc from &lt;п&gt; name &lt;ф&gt;</code></td><td>Регистровый ASM-компилятор</td><td><code>chess</code> / <code>balls</code></td><td>3D-шахматы / шарики</td></tr>
+      <tr><td><code>asm from &lt;п&gt; name &lt;ф&gt;</code></td><td>Стековый ASM (байткод ASM1)</td><td><code>cube</code> / <code>cubef</code></td><td>3D-куб / 4D-тессеракт</td></tr>
+      <tr><td><code>asb from &lt;п&gt; name &lt;ф&gt;</code></td><td>Запуск бинарника <code>@0x01000000</code></td><td><code>co</code> / <code>settings</code></td><td>Демо цветов / настройки GUI</td></tr>
+      <tr><td><code>ms from &lt;п&gt; name &lt;ф&gt;</code> <span class="tag tag-new">NEW</span></td><td>MakeSpeaker трекер (<code>.act</code>)</td><td></td><td></td></tr>
+    </table>
+
+    <h2 id="build">Сборка и запуск</h2>
+    <p>Требуются: <code>clang</code> (<code>i686-pc-elf</code>), <code>nasm</code>, <code>ld</code>, <code>grub-mkrescue</code>, <code>qemu-system-x86_64</code>.</p>
+    <pre>make clean &amp;&amp; make
+qemu-system-x86_64 -cdrom APSys*.iso -m 512M -vga std</pre>
+    <p>С дисками под <code>fsc</code> (<code>ext2.img</code> 32M, <code>fat32.img</code> 64M) и HDA-заглушкой:</p>
+    <pre>qemu-system-x86_64 -cdrom APSys.iso -m 512M -vga std \
   -device intel-hda -device hda-duplex -audiodev none,id=snd0 \
   -drive file=ext2.img,format=raw,index=0,media=disk \
-  -drive file=fat32.img,format=raw,index=1,media=disk \
-  -drive file=third.img,format=raw,index=3,media=disk</pre>
+  -drive file=fat32.img,format=raw,index=1,media=disk</pre>
 
-  <h2 id="asb">Нативные программы (asb)</h2>
-  <p>Точка входа <code>app</code> принимает <code>asyxbox_ctx_t*</code>. Линковка по адресу <code>0x01000000</code> (<code>app.ld</code>):</p>
-  <pre>clang -target i686-pc-elf -m32 -ffreestanding -nostdinc -Os -fno-builtin \
-  -fno-stack-protector -mno-red-zone -fno-pie -I. -c asfetch.c -o asfetch.o
-ld -m elf_i386 -T app.ld --oformat binary asfetch.o -o asfetch.bin
-# Внутри APSys: asya-&gt;asb from &lt;b00&gt; name &lt;asfetch.bin&gt;</pre>
+    <h2 id="credits">Авторы, исходники и лицензия</h2>
+    <p><strong>GUILLABLOO</strong> -- создатель (TikTok: <code>@GUILLABLOO</code>)</p>
+    <p>
+      <a href="https://github.com/GUILLABLOO/APSys" target="_blank" class="repo-link"> !Подробнее про APSys</a>
+    </p>
+    <p>Тестировщики первых Local Preview: <strong>not_it_cal/tinwo1225</strong> (ASCII-лого и <code>asfetch</code>), <strong>igipiga</strong>, <strong>aero_wx.0</strong>, <strong>monitor_shinco_y198_hp8</strong>.</p>
+    <p>Лицензия проекта: <strong>GNU GPLv3</strong> (<code>GPL-3.0-or-later</code>).</p>
 
-  <h2 id="credits">Авторы, исходники и лицензия</h2>
-  <p><strong>GUILLABLOO</strong> — создатель (TikTok: <code>@GUILLABLOO</code>)</p>
-  <p>
-    <strong>Скачать:</strong>
-    <a href="https://github.com/GUILLABLOO/APSys/releases/download/APSys/APSys0001.iso" target="_blank">Скачать Образ</a> &bull;
-    <a href="https://github.com/GUILLABLOO/APSys/archive/refs/tags/APSys.tar.gz" target="_blank">Скачать Исходный Код</a>
-  </p>
-  <p>Тестировщики первых Local Preview: <strong>Tinwo</strong> (ASCII-лого и <code>asfetch</code>), <strong>raz3r_hype</strong>, <strong>aero_wx.2</strong>, <strong>monitor_shinco_y198_hp8</strong>.</p>
-  <p>Лицензия проекта: <strong>GNU GPLv3</strong> (<code>GPL-3.0-or-later</code>). </p>
+    <div class="footer">
+      APSys v00.05 (c) 2026 GUILLABLOO.
+    </div>
 
-  <div class="footer">APSys &copy; 2026 GUILLABLOO.</div>
-
-
+  </div>
 </div>
 
 </body>
